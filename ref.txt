@@ -1,0 +1,2 @@
+https://202.73.42.183:43902/vesalius-his-backend-2.0.1/docs/index.html
+https://202.73.42.183:43902/vesalius-his-backend-2.0.1/static/rapidoc.html

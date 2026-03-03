@@ -1,0 +1,48 @@
+{
+  "caseType": "FU",
+  "mcr": "36451,NSR:130242",
+  "specialtyCode": "EYE",
+  "startDate": "21-Aug-2025",
+  "startTime": "07:00"
+}
+
+{
+  "appointmentStatus": "CONFIRMED",
+  "appointmentNumber": "2712",
+  "date": "23-Aug-2025",
+  "day": "SATURDAY",
+  "startTime": "07:30",
+  "endTime": "07:35",
+  "doctorName": "KR VZNERRZ NZREEM NEZH",
+  "specialty": "OPHTHALMOLOGY",
+  "clinic": "5th Floor Clinic",
+  "room": "5.5",
+  "caseType": "FU"
+}
+
+{
+  "appointmentStatus": "CONFIRMED",
+  "appointmentNumber": "2713",
+  "date": "22-Aug-2025",
+  "day": "FRIDAY",
+  "startTime": "13:00",
+  "endTime": "13:05",
+  "doctorName": "KR VZNERRZ NZREEM NEZH",
+  "specialty": "OPHTHALMOLOGY",
+  "clinic": "5th Floor Clinic",
+  "room": "5.5",
+  "caseType": "FU"
+}
+
+{
+  "appointmentStatus": "CONFIRMED",
+  "appointmentNumber": "2717",
+  "date": "28-Aug-2025",
+  "day": "THURSDAY",
+  "startTime": "07:30",
+  "endTime": "07:35",
+  "doctorName": "KR VZNERRZ NZREEM NEZH",
+  "specialty": "OPHTHALMOLOGY",
+  "clinic": "5th Floor Clinic",
+  "room": "5.5",
+  

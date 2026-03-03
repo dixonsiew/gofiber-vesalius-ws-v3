@@ -1,0 +1,97 @@
+@apiBaseUrl = https://nh-europa.nova-vesalius.com/ihp_uat/web_services/
+
+# @name login
+POST {{apiBaseUrl}}AUTHENTICATION/Login.cfc
+Content-Type: text/xml; charset=utf-8
+SOAPAction: urn:login
+
+<x:Envelope
+    xmlns:x="http://schemas.xmlsoap.org/soap/envelope/"
+    xmlns:axi="http://ws.apache.org/axis2">
+    <x:Header/>
+    <x:Body>
+        <axi:login>
+            <axi:company_code>ihp</axi:company_code>
+            <axi:system_code>mobile</axi:system_code>
+            <axi:password>password</axi:password>
+        </axi:login>
+    </x:Body>
+</x:Envelope>
+
+###
+
+POST {{apiBaseUrl}}AUTHENTICATION/Logout.cfc
+Content-Type: text/xml; charset=utf-8
+SOAPAction: urn:Logout
+
+<x:Envelope
+    xmlns:x="http://schemas.xmlsoap.org/soap/envelope/"
+    xmlns:axi="http://ws.apache.org/axis2">
+    <x:Header/>
+    <x:Body>
+        <axi:Logout>
+            <axi:token_number>2008569611146</axi:token_number>
+        </axi:Logout>
+    </x:Body>
+</x:Envelope>
+
+###
+
+POST {{apiBaseUrl}}PATIENT/GetPatientData.cfc
+Content-Type: text/xml; charset=utf-8
+SOAPAction: urn:getPatientData
+
+<x:Envelope
+    xmlns:x="http://schemas.xmlsoap.org/soap/envelope/"
+    xmlns:axi="http://ws.apache.org/axis2">
+    <x:Header/>
+    <x:Body>
+        <axi:getPatientData>
+            <axi:prn>970712-14-5329</axi:prn>
+        </axi:getPatientData>
+    </x:Body>
+</x:Envelope>
+
+###
+
+POST {{apiBaseUrl}}APPOINTMENT/getNextAvailableSlots.cfc
+Content-Type: text/xml; charset=utf-8
+SOAPAction: urn:getNextAvailableSlots
+
+<x:Envelope
+    xmlns:x="http://schemas.xmlsoap.org/soap/envelope/"
+    xmlns:axi="http://ws.apache.org/axis2">
+    <x:Header/>
+    <x:Body>
+        <axi:getNextAvailableSlots>
+            <axi:token_number>2008569611146</axi:token_number>
+            <axi:prn>20-000110</axi:prn>
+            <axi:personid></axi:personid>
+            <axi:company_code>ihp</axi:company_code>
+            <axi:specialty_code>EYE</axi:specialty_code>
+            <axi:start_date>26-Aug-2025</axi:start_date>
+            <axi:start_time>07:00</axi:start_time>
+            <axi:case_type>FU</axi:case_type>
+            <axi:mcr>36451,NSR:130242</axi:mcr>
+        </axi:getNextAvailableSlots>
+    </x:Body>
+</x:Envelope>
+
+###
+
+POST {{apiBaseUrl}}APPOINTMENT/getFutureAppointment.cfc
+Content-Type: text/xml; charset=utf-8
+SOAPAction: urn:getFutureAppointment
+
+<x:Envelope
+    xmlns:x="http://schemas.xmlsoap.org/soap/envelope/"
+    xmlns:axi="http://ws.apache.org/axis2">
+    <x:Header/>
+    <x:Body>
+        <axi:getFutureAppointment>
+            <axi:prn>20-000110</axi:prn>
+            <axi:company_code>ihp</axi:company_code>
+            <axi:token_number>2008569611146</axi:token_number>
+        </axi:getFutureAppointment>
+    </x:Body>
+</x:Envelope>

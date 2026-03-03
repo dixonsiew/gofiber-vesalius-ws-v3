@@ -1,0 +1,965 @@
+basePath: /vesalius-his-backend
+definitions:
+  dto.PostCancelAppointmentDto:
+    properties:
+      appointmentNumber:
+        type: string
+      reason:
+        type: string
+    type: object
+  dto.PostChangeAppointmentDto:
+    properties:
+      appointmentNumber:
+        type: string
+      reason:
+        type: string
+      slotNumber:
+        type: string
+    type: object
+  dto.PostCreateNewPatientData:
+    properties:
+      address1:
+        type: string
+      address2:
+        type: string
+      address3:
+        type: string
+      cityState:
+        type: string
+      contact:
+        type: string
+      dob:
+        type: string
+      docNo:
+        type: string
+      name:
+        type: string
+      postCode:
+        type: string
+      sex:
+        type: string
+      workstationCode:
+        type: string
+    type: object
+  dto.PostMakeAppointmentDto:
+    properties:
+      caseType:
+        type: string
+      slotNumber:
+        type: string
+    type: object
+  dto.PostNextAvailableSlotsDto:
+    properties:
+      caseType:
+        type: string
+      mcr:
+        type: string
+      specialtyCode:
+        type: string
+      startDate:
+        type: string
+      startTime:
+        type: string
+    type: object
+  dto.PostProcessDoctorReviewInvestigationDto:
+    properties:
+      accessionNo:
+        type: string
+      prn:
+        type: string
+      reviewDate:
+        type: string
+      reviewDoctor:
+        type: string
+      reviewTime:
+        type: string
+    type: object
+  dto.PostProcessDoctorToDoAcknowledgeDto:
+    properties:
+      accessionNo:
+        type: string
+      notificationType:
+        type: string
+      remark:
+        type: string
+    type: object
+  model.Appointment:
+    properties:
+      appointmentNumber:
+        type: string
+      caseType:
+        type: string
+      clinic:
+        type: string
+      date:
+        type: string
+      day:
+        type: string
+      doctorMcr:
+        type: string
+      doctorName:
+        type: string
+      endTime:
+        type: string
+      room:
+        type: string
+      specialty:
+        type: string
+      specialtyCode:
+        type: string
+      startTime:
+        type: string
+    type: object
+  model.AppointmentBookingConfirmation:
+    properties:
+      appointmentNumber:
+        type: string
+      appointmentStatus:
+        type: string
+      caseType:
+        type: string
+      clinic:
+        type: string
+      date:
+        type: string
+      day:
+        type: string
+      doctorName:
+        type: string
+      endTime:
+        type: string
+      room:
+        type: string
+      specialty:
+        type: string
+      startTime:
+        type: string
+    type: object
+  model.AppointmentCancelConfirmation:
+    properties:
+      appointmentNumber:
+        type: string
+      appointmentStatus:
+        type: string
+      caseType:
+        type: string
+      clinic:
+        type: string
+      date:
+        type: string
+      day:
+        type: string
+      doctorName:
+        type: string
+      endTime:
+        type: string
+      room:
+        type: string
+      specialty:
+        type: string
+      startTime:
+        type: string
+    type: object
+  model.AppointmentChangeConfirmation:
+    properties:
+      appointmentNumber:
+        type: string
+      appointmentStatus:
+        type: string
+      caseType:
+        type: string
+      clinic:
+        type: string
+      date:
+        type: string
+      day:
+        type: string
+      doctorName:
+        type: string
+      endTime:
+        type: string
+      room:
+        type: string
+      specialty:
+        type: string
+      startTime:
+        type: string
+    type: object
+  model.ChargeCategory:
+    properties:
+      code:
+        type: string
+      description:
+        type: string
+    type: object
+  model.ContactNumber:
+    properties:
+      email:
+        type: string
+      home:
+        type: string
+    type: object
+  model.DoctorTodoNotification:
+    properties:
+      accountNo:
+        type: string
+      dischargeSummary:
+        type: string
+      doctorName:
+        type: string
+      drugDiscontinue:
+        items:
+          $ref: '#/definitions/model.DrugDiscontinue'
+        type: array
+      patientName:
+        type: string
+      prn:
+        type: string
+      verbalOrder:
+        items:
+          $ref: '#/definitions/model.VerbalOrder'
+        type: array
+    type: object
+  model.Document:
+    properties:
+      code:
+        type: string
+      description:
+        type: string
+      expireDate:
+        type: string
+      value:
+        type: string
+    type: object
+  model.DrugDiscontinue:
+    properties:
+      drugItem:
+        items:
+          $ref: '#/definitions/model.Item'
+        type: array
+    type: object
+  model.Error:
+    properties:
+      errorCode:
+        type: string
+      errorMessage:
+        type: string
+    type: object
+  model.HomeAddress:
+    properties:
+      address1:
+        type: string
+      address2:
+        type: string
+      address3:
+        type: string
+      cityState:
+        type: string
+      country:
+        type: string
+      postalCode:
+        type: string
+    type: object
+  model.Inpatient:
+    properties:
+      inpatientQueue:
+        items:
+          $ref: '#/definitions/model.InpatientQueue'
+        type: array
+    type: object
+  model.InpatientQueue:
+    properties:
+      admissionDate:
+        type: string
+      admissionTime:
+        type: string
+      age:
+        type: string
+      bed:
+        type: string
+      hasOnArrivalOrders:
+        type: string
+      name:
+        $ref: '#/definitions/model.Name'
+      nationality:
+        type: string
+      patientStatus:
+        type: string
+      prn:
+        type: string
+      queueCriteria:
+        type: string
+      queueNumber:
+        type: string
+      registrationDate:
+        type: string
+      registrationTime:
+        type: string
+      routedBy:
+        type: string
+      sex:
+        $ref: '#/definitions/model.Sex'
+      triageDiscriminator:
+        type: string
+      triageScore:
+        type: string
+      vipFlag:
+        type: string
+      visitNumber:
+        type: string
+      visitType:
+        type: string
+      vitalsAreAvailable:
+        type: string
+      ward:
+        type: string
+    type: object
+  model.Investigation:
+    properties:
+      visitList:
+        items:
+          $ref: '#/definitions/model.Visit'
+        type: array
+    type: object
+  model.Item:
+    properties:
+      accessionNo:
+        type: string
+      code:
+        type: string
+      description:
+        type: string
+      discontinueBy:
+        type: string
+      discontinueDate:
+        type: string
+      discontinueReason:
+        type: string
+      discontinueTime:
+        type: string
+      dispenseQty:
+        type: string
+      instruction:
+        type: string
+      lastDispenseTime:
+        type: string
+      lastServedTime:
+        type: string
+      orderDate:
+        type: string
+      orderTime:
+        type: string
+      orderedBy:
+        type: string
+      quantity:
+        type: string
+      servedQty:
+        type: string
+      uom:
+        type: string
+    type: object
+  model.Name:
+    properties:
+      firstName:
+        type: string
+      lastName:
+        type: string
+      middleName:
+        type: string
+      title:
+        type: string
+    type: object
+  model.Nationality:
+    properties:
+      code:
+        type: string
+      description:
+        type: string
+    type: object
+  model.Outpatient:
+    properties:
+      outpatientQueue:
+        items:
+          $ref: '#/definitions/model.OutpatientQueue'
+        type: array
+    type: object
+  model.OutpatientQueue:
+    properties:
+      admissionDate:
+        type: string
+      admissionTime:
+        type: string
+      age:
+        type: string
+      appointmentDate:
+        type: string
+      appointmentTime:
+        type: string
+      bed:
+        type: string
+      hasOnArrivalOrders:
+        type: string
+      name:
+        $ref: '#/definitions/model.Name'
+      nationality:
+        type: string
+      patientStatus:
+        type: string
+      prn:
+        type: string
+      queueCriteria:
+        type: string
+      queueNumber:
+        type: string
+      registrationDate:
+        type: string
+      registrationTime:
+        type: string
+      routedBy:
+        type: string
+      sex:
+        $ref: '#/definitions/model.Sex'
+      triageDiscriminator:
+        type: string
+      triageScore:
+        type: string
+      vipFlag:
+        type: string
+      visitNumber:
+        type: string
+      visitType:
+        type: string
+      vitalsAreAvailable:
+        type: string
+      ward:
+        type: string
+    type: object
+  model.Patient:
+    properties:
+      chargeCategory:
+        $ref: '#/definitions/model.ChargeCategory'
+      contactNumber:
+        $ref: '#/definitions/model.ContactNumber'
+      dob:
+        type: string
+      documents:
+        items:
+          $ref: '#/definitions/model.Document'
+        type: array
+      homeAddress:
+        $ref: '#/definitions/model.HomeAddress'
+      name:
+        $ref: '#/definitions/model.Name'
+      nationality:
+        $ref: '#/definitions/model.Nationality'
+      paymentClass:
+        $ref: '#/definitions/model.PaymentClass'
+      prn:
+        type: string
+      resident:
+        type: string
+      sex:
+        $ref: '#/definitions/model.Sex'
+    type: object
+  model.PaymentClass:
+    properties:
+      code:
+        type: string
+      description:
+        type: string
+    type: object
+  model.ProcessDoctorToDoAck:
+    properties:
+      code:
+        type: string
+      message:
+        type: string
+    type: object
+  model.ResultLogout:
+    properties:
+      error:
+        $ref: '#/definitions/model.Error'
+      success:
+        $ref: '#/definitions/model.Success'
+    type: object
+  model.ResultToken:
+    properties:
+      error:
+        $ref: '#/definitions/model.Error'
+      token:
+        $ref: '#/definitions/model.Token'
+    type: object
+  model.Service:
+    properties:
+      serviceComponents:
+        items:
+          $ref: '#/definitions/model.ServiceComponent'
+        type: array
+    type: object
+  model.ServiceComponent:
+    properties:
+      accessionNo:
+        type: string
+      investigationType:
+        type: string
+      orderDate:
+        type: string
+      orderDoctorMcr:
+        type: string
+      remark:
+        type: string
+      reportType:
+        type: string
+      result:
+        type: string
+      resultDate:
+        type: string
+      serviceCode:
+        type: string
+      serviceDesc:
+        type: string
+    type: object
+  model.Sex:
+    properties:
+      code:
+        type: string
+      description:
+        type: string
+    type: object
+  model.Slot:
+    properties:
+      caseType:
+        type: string
+      clinic:
+        type: string
+      date:
+        type: string
+      day:
+        type: string
+      doctorName:
+        type: string
+      endTime:
+        type: string
+      room:
+        type: string
+      slotNumber:
+        type: string
+      specialty:
+        type: string
+      startTime:
+        type: string
+    type: object
+  model.Specialty:
+    properties:
+      code:
+        type: string
+      description:
+        type: string
+    type: object
+  model.Success:
+    properties:
+      code:
+        type: string
+      message:
+        type: string
+    type: object
+  model.Token:
+    properties:
+      tokenNumber:
+        type: string
+    type: object
+  model.VerbalOrder:
+    properties:
+      verbalItem:
+        items:
+          $ref: '#/definitions/model.Item'
+        type: array
+    type: object
+  model.Visit:
+    properties:
+      accountNo:
+        type: string
+      patientName:
+        type: string
+      prn:
+        type: string
+      reports:
+        items:
+          $ref: '#/definitions/model.Service'
+        type: array
+    type: object
+info:
+  contact: {}
+  description: RESTful API for VESALIUS HIS Backend App Server.
+  title: Swagger VESALIUS HIS Backend App Server - REST API
+  version: "1.0"
+paths:
+  /vesalius/cancel-appointment/{prn}:
+    post:
+      parameters:
+      - description: Cancel Appointment
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.PostCancelAppointmentDto'
+      - description: PRN
+        in: path
+        name: prn
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.AppointmentCancelConfirmation'
+      tags:
+      - Vesalius
+  /vesalius/change-appointment/{prn}:
+    post:
+      parameters:
+      - description: Change Appointment
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.PostChangeAppointmentDto'
+      - description: PRN
+        in: path
+        name: prn
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.AppointmentChangeConfirmation'
+      tags:
+      - Vesalius
+  /vesalius/createNewPatient:
+    post:
+      parameters:
+      - description: Create New Patient
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.PostCreateNewPatientData'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.Patient'
+      tags:
+      - Vesalius
+  /vesalius/future-appointments/{prn}:
+    get:
+      parameters:
+      - description: PRN
+        in: path
+        name: prn
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/model.Appointment'
+            type: array
+      tags:
+      - Vesalius
+  /vesalius/get-doctor-todo-notification/{mcr}:
+    get:
+      parameters:
+      - description: MCR
+        in: path
+        name: mcr
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/model.DoctorTodoNotification'
+            type: array
+      tags:
+      - Vesalius
+  /vesalius/get-investigation-report/{orderDate}:
+    get:
+      parameters:
+      - description: Order Date
+        in: path
+        name: orderDate
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/model.Investigation'
+            type: array
+      tags:
+      - Vesalius
+  /vesalius/get-next-available-slots/{prn}:
+    post:
+      parameters:
+      - description: Get Next Available Slots
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.PostNextAvailableSlotsDto'
+      - description: PRN
+        in: path
+        name: prn
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/model.Slot'
+            type: array
+      tags:
+      - Vesalius
+  /vesalius/inpatient-queue-list/{mcr}:
+    get:
+      parameters:
+      - description: MCR
+        in: path
+        name: mcr
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/model.Inpatient'
+            type: array
+      tags:
+      - Vesalius
+  /vesalius/login:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.ResultToken'
+      tags:
+      - Vesalius
+  /vesalius/logout/{token}:
+    get:
+      parameters:
+      - description: Token
+        in: path
+        name: token
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.ResultLogout'
+      tags:
+      - Vesalius
+  /vesalius/make-appointment/{prn}:
+    post:
+      parameters:
+      - description: Make Appointment
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.PostMakeAppointmentDto'
+      - description: PRN
+        in: path
+        name: prn
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.AppointmentBookingConfirmation'
+      tags:
+      - Vesalius
+  /vesalius/outpatient-queue-list/{mcr}:
+    get:
+      parameters:
+      - description: MCR
+        in: path
+        name: mcr
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/model.Outpatient'
+            type: array
+      tags:
+      - Vesalius
+  /vesalius/patient-data-by-nric/{nric}:
+    get:
+      parameters:
+      - description: NRIC
+        in: path
+        name: nric
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.Patient'
+      tags:
+      - Vesalius
+  /vesalius/patient-data-by-prn/{prn}:
+    get:
+      parameters:
+      - description: PRN
+        in: path
+        name: prn
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.Patient'
+      tags:
+      - Vesalius
+  /vesalius/patient-data/{prn}:
+    get:
+      parameters:
+      - description: PRN
+        in: path
+        name: prn
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.Patient'
+      tags:
+      - Vesalius
+  /vesalius/process-doctor-review-investigation/{mcr}:
+    post:
+      parameters:
+      - description: Process Doctor Review Investigation
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.PostProcessDoctorReviewInvestigationDto'
+      - description: MCR
+        in: path
+        name: mcr
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.ProcessDoctorToDoAck'
+      tags:
+      - Vesalius
+  /vesalius/process-doctor-todo-ack/{mcr}:
+    post:
+      parameters:
+      - description: Process Doctor To Do Acknowledge
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.PostProcessDoctorToDoAcknowledgeDto'
+      - description: MCR
+        in: path
+        name: mcr
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.ProcessDoctorToDoAck'
+      tags:
+      - Vesalius
+  /vesalius/specialty-data:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/model.Specialty'
+            type: array
+      tags:
+      - Vesalius
+  /vesalius/updateExstingPatient/{prn}:
+    post:
+      parameters:
+      - description: Update Existing Patient
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.PostCreateNewPatientData'
+      - description: PRN
+        in: path
+        name: prn
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.Patient'
+      tags:
+      - Vesalius
+swagger: "2.0"

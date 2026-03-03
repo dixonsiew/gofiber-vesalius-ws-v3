@@ -1,0 +1,1497 @@
+{
+    "swagger": "2.0",
+    "info": {
+        "description": "RESTful API for VESALIUS HIS Backend App Server.",
+        "title": "Swagger VESALIUS HIS Backend App Server - REST API",
+        "contact": {},
+        "version": "1.0"
+    },
+    "basePath": "/vesalius-his-backend",
+    "paths": {
+        "/vesalius/cancel-appointment/{prn}": {
+            "post": {
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Vesalius"
+                ],
+                "parameters": [
+                    {
+                        "description": "Cancel Appointment",
+                        "name": "request",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/dto.PostCancelAppointmentDto"
+                        }
+                    },
+                    {
+                        "type": "string",
+                        "description": "PRN",
+                        "name": "prn",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/model.AppointmentCancelConfirmation"
+                        }
+                    }
+                }
+            }
+        },
+        "/vesalius/change-appointment/{prn}": {
+            "post": {
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Vesalius"
+                ],
+                "parameters": [
+                    {
+                        "description": "Change Appointment",
+                        "name": "request",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/dto.PostChangeAppointmentDto"
+                        }
+                    },
+                    {
+                        "type": "string",
+                        "description": "PRN",
+                        "name": "prn",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/model.AppointmentChangeConfirmation"
+                        }
+                    }
+                }
+            }
+        },
+        "/vesalius/createNewPatient": {
+            "post": {
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Vesalius"
+                ],
+                "parameters": [
+                    {
+                        "description": "Create New Patient",
+                        "name": "request",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/dto.PostCreateNewPatientData"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/model.Patient"
+                        }
+                    }
+                }
+            }
+        },
+        "/vesalius/future-appointments/{prn}": {
+            "get": {
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Vesalius"
+                ],
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "PRN",
+                        "name": "prn",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/model.Appointment"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/vesalius/get-doctor-todo-notification/{mcr}": {
+            "get": {
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Vesalius"
+                ],
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "MCR",
+                        "name": "mcr",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/model.DoctorTodoNotification"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/vesalius/get-investigation-report/{orderDate}": {
+            "get": {
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Vesalius"
+                ],
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Order Date",
+                        "name": "orderDate",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/model.Investigation"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/vesalius/get-next-available-slots/{prn}": {
+            "post": {
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Vesalius"
+                ],
+                "parameters": [
+                    {
+                        "description": "Get Next Available Slots",
+                        "name": "request",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/dto.PostNextAvailableSlotsDto"
+                        }
+                    },
+                    {
+                        "type": "string",
+                        "description": "PRN",
+                        "name": "prn",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/model.Slot"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/vesalius/inpatient-queue-list/{mcr}": {
+            "get": {
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Vesalius"
+                ],
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "MCR",
+                        "name": "mcr",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/model.Inpatient"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/vesalius/login": {
+            "get": {
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Vesalius"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/model.ResultToken"
+                        }
+                    }
+                }
+            }
+        },
+        "/vesalius/logout/{token}": {
+            "get": {
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Vesalius"
+                ],
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Token",
+                        "name": "token",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/model.ResultLogout"
+                        }
+                    }
+                }
+            }
+        },
+        "/vesalius/make-appointment/{prn}": {
+            "post": {
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Vesalius"
+                ],
+                "parameters": [
+                    {
+                        "description": "Make Appointment",
+                        "name": "request",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/dto.PostMakeAppointmentDto"
+                        }
+                    },
+                    {
+                        "type": "string",
+                        "description": "PRN",
+                        "name": "prn",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/model.AppointmentBookingConfirmation"
+                        }
+                    }
+                }
+            }
+        },
+        "/vesalius/outpatient-queue-list/{mcr}": {
+            "get": {
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Vesalius"
+                ],
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "MCR",
+                        "name": "mcr",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/model.Outpatient"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/vesalius/patient-data-by-nric/{nric}": {
+            "get": {
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Vesalius"
+                ],
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "NRIC",
+                        "name": "nric",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/model.Patient"
+                        }
+                    }
+                }
+            }
+        },
+        "/vesalius/patient-data-by-prn/{prn}": {
+            "get": {
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Vesalius"
+                ],
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "PRN",
+                        "name": "prn",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/model.Patient"
+                        }
+                    }
+                }
+            }
+        },
+        "/vesalius/patient-data/{prn}": {
+            "get": {
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Vesalius"
+                ],
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "PRN",
+                        "name": "prn",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/model.Patient"
+                        }
+                    }
+                }
+            }
+        },
+        "/vesalius/process-doctor-review-investigation/{mcr}": {
+            "post": {
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Vesalius"
+                ],
+                "parameters": [
+                    {
+                        "description": "Process Doctor Review Investigation",
+                        "name": "request",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/dto.PostProcessDoctorReviewInvestigationDto"
+                        }
+                    },
+                    {
+                        "type": "string",
+                        "description": "MCR",
+                        "name": "mcr",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/model.ProcessDoctorToDoAck"
+                        }
+                    }
+                }
+            }
+        },
+        "/vesalius/process-doctor-todo-ack/{mcr}": {
+            "post": {
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Vesalius"
+                ],
+                "parameters": [
+                    {
+                        "description": "Process Doctor To Do Acknowledge",
+                        "name": "request",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/dto.PostProcessDoctorToDoAcknowledgeDto"
+                        }
+                    },
+                    {
+                        "type": "string",
+                        "description": "MCR",
+                        "name": "mcr",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/model.ProcessDoctorToDoAck"
+                        }
+                    }
+                }
+            }
+        },
+        "/vesalius/specialty-data": {
+            "get": {
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Vesalius"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/model.Specialty"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/vesalius/updateExstingPatient/{prn}": {
+            "post": {
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Vesalius"
+                ],
+                "parameters": [
+                    {
+                        "description": "Update Existing Patient",
+                        "name": "request",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/dto.PostCreateNewPatientData"
+                        }
+                    },
+                    {
+                        "type": "string",
+                        "description": "PRN",
+                        "name": "prn",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/model.Patient"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "definitions": {
+        "dto.PostCancelAppointmentDto": {
+            "type": "object",
+            "properties": {
+                "appointmentNumber": {
+                    "type": "string"
+                },
+                "reason": {
+                    "type": "string"
+                }
+            }
+        },
+        "dto.PostChangeAppointmentDto": {
+            "type": "object",
+            "properties": {
+                "appointmentNumber": {
+                    "type": "string"
+                },
+                "reason": {
+                    "type": "string"
+                },
+                "slotNumber": {
+                    "type": "string"
+                }
+            }
+        },
+        "dto.PostCreateNewPatientData": {
+            "type": "object",
+            "properties": {
+                "address1": {
+                    "type": "string"
+                },
+                "address2": {
+                    "type": "string"
+                },
+                "address3": {
+                    "type": "string"
+                },
+                "cityState": {
+                    "type": "string"
+                },
+                "contact": {
+                    "type": "string"
+                },
+                "dob": {
+                    "type": "string"
+                },
+                "docNo": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "postCode": {
+                    "type": "string"
+                },
+                "sex": {
+                    "type": "string"
+                },
+                "workstationCode": {
+                    "type": "string"
+                }
+            }
+        },
+        "dto.PostMakeAppointmentDto": {
+            "type": "object",
+            "properties": {
+                "caseType": {
+                    "type": "string"
+                },
+                "slotNumber": {
+                    "type": "string"
+                }
+            }
+        },
+        "dto.PostNextAvailableSlotsDto": {
+            "type": "object",
+            "properties": {
+                "caseType": {
+                    "type": "string"
+                },
+                "mcr": {
+                    "type": "string"
+                },
+                "specialtyCode": {
+                    "type": "string"
+                },
+                "startDate": {
+                    "type": "string"
+                },
+                "startTime": {
+                    "type": "string"
+                }
+            }
+        },
+        "dto.PostProcessDoctorReviewInvestigationDto": {
+            "type": "object",
+            "properties": {
+                "accessionNo": {
+                    "type": "string"
+                },
+                "prn": {
+                    "type": "string"
+                },
+                "reviewDate": {
+                    "type": "string"
+                },
+                "reviewDoctor": {
+                    "type": "string"
+                },
+                "reviewTime": {
+                    "type": "string"
+                }
+            }
+        },
+        "dto.PostProcessDoctorToDoAcknowledgeDto": {
+            "type": "object",
+            "properties": {
+                "accessionNo": {
+                    "type": "string"
+                },
+                "notificationType": {
+                    "type": "string"
+                },
+                "remark": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.Appointment": {
+            "type": "object",
+            "properties": {
+                "appointmentNumber": {
+                    "type": "string"
+                },
+                "caseType": {
+                    "type": "string"
+                },
+                "clinic": {
+                    "type": "string"
+                },
+                "date": {
+                    "type": "string"
+                },
+                "day": {
+                    "type": "string"
+                },
+                "doctorMcr": {
+                    "type": "string"
+                },
+                "doctorName": {
+                    "type": "string"
+                },
+                "endTime": {
+                    "type": "string"
+                },
+                "room": {
+                    "type": "string"
+                },
+                "specialty": {
+                    "type": "string"
+                },
+                "specialtyCode": {
+                    "type": "string"
+                },
+                "startTime": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.AppointmentBookingConfirmation": {
+            "type": "object",
+            "properties": {
+                "appointmentNumber": {
+                    "type": "string"
+                },
+                "appointmentStatus": {
+                    "type": "string"
+                },
+                "caseType": {
+                    "type": "string"
+                },
+                "clinic": {
+                    "type": "string"
+                },
+                "date": {
+                    "type": "string"
+                },
+                "day": {
+                    "type": "string"
+                },
+                "doctorName": {
+                    "type": "string"
+                },
+                "endTime": {
+                    "type": "string"
+                },
+                "room": {
+                    "type": "string"
+                },
+                "specialty": {
+                    "type": "string"
+                },
+                "startTime": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.AppointmentCancelConfirmation": {
+            "type": "object",
+            "properties": {
+                "appointmentNumber": {
+                    "type": "string"
+                },
+                "appointmentStatus": {
+                    "type": "string"
+                },
+                "caseType": {
+                    "type": "string"
+                },
+                "clinic": {
+                    "type": "string"
+                },
+                "date": {
+                    "type": "string"
+                },
+                "day": {
+                    "type": "string"
+                },
+                "doctorName": {
+                    "type": "string"
+                },
+                "endTime": {
+                    "type": "string"
+                },
+                "room": {
+                    "type": "string"
+                },
+                "specialty": {
+                    "type": "string"
+                },
+                "startTime": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.AppointmentChangeConfirmation": {
+            "type": "object",
+            "properties": {
+                "appointmentNumber": {
+                    "type": "string"
+                },
+                "appointmentStatus": {
+                    "type": "string"
+                },
+                "caseType": {
+                    "type": "string"
+                },
+                "clinic": {
+                    "type": "string"
+                },
+                "date": {
+                    "type": "string"
+                },
+                "day": {
+                    "type": "string"
+                },
+                "doctorName": {
+                    "type": "string"
+                },
+                "endTime": {
+                    "type": "string"
+                },
+                "room": {
+                    "type": "string"
+                },
+                "specialty": {
+                    "type": "string"
+                },
+                "startTime": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.ChargeCategory": {
+            "type": "object",
+            "properties": {
+                "code": {
+                    "type": "string"
+                },
+                "description": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.ContactNumber": {
+            "type": "object",
+            "properties": {
+                "email": {
+                    "type": "string"
+                },
+                "home": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.DoctorTodoNotification": {
+            "type": "object",
+            "properties": {
+                "accountNo": {
+                    "type": "string"
+                },
+                "dischargeSummary": {
+                    "type": "string"
+                },
+                "doctorName": {
+                    "type": "string"
+                },
+                "drugDiscontinue": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/model.DrugDiscontinue"
+                    }
+                },
+                "patientName": {
+                    "type": "string"
+                },
+                "prn": {
+                    "type": "string"
+                },
+                "verbalOrder": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/model.VerbalOrder"
+                    }
+                }
+            }
+        },
+        "model.Document": {
+            "type": "object",
+            "properties": {
+                "code": {
+                    "type": "string"
+                },
+                "description": {
+                    "type": "string"
+                },
+                "expireDate": {
+                    "type": "string"
+                },
+                "value": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.DrugDiscontinue": {
+            "type": "object",
+            "properties": {
+                "drugItem": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/model.Item"
+                    }
+                }
+            }
+        },
+        "model.Error": {
+            "type": "object",
+            "properties": {
+                "errorCode": {
+                    "type": "string"
+                },
+                "errorMessage": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.HomeAddress": {
+            "type": "object",
+            "properties": {
+                "address1": {
+                    "type": "string"
+                },
+                "address2": {
+                    "type": "string"
+                },
+                "address3": {
+                    "type": "string"
+                },
+                "cityState": {
+                    "type": "string"
+                },
+                "country": {
+                    "type": "string"
+                },
+                "postalCode": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.Inpatient": {
+            "type": "object",
+            "properties": {
+                "inpatientQueue": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/model.InpatientQueue"
+                    }
+                }
+            }
+        },
+        "model.InpatientQueue": {
+            "type": "object",
+            "properties": {
+                "admissionDate": {
+                    "type": "string"
+                },
+                "admissionTime": {
+                    "type": "string"
+                },
+                "age": {
+                    "type": "string"
+                },
+                "bed": {
+                    "type": "string"
+                },
+                "hasOnArrivalOrders": {
+                    "type": "string"
+                },
+                "name": {
+                    "$ref": "#/definitions/model.Name"
+                },
+                "nationality": {
+                    "type": "string"
+                },
+                "patientStatus": {
+                    "type": "string"
+                },
+                "prn": {
+                    "type": "string"
+                },
+                "queueCriteria": {
+                    "type": "string"
+                },
+                "queueNumber": {
+                    "type": "string"
+                },
+                "registrationDate": {
+                    "type": "string"
+                },
+                "registrationTime": {
+                    "type": "string"
+                },
+                "routedBy": {
+                    "type": "string"
+                },
+                "sex": {
+                    "$ref": "#/definitions/model.Sex"
+                },
+                "triageDiscriminator": {
+                    "type": "string"
+                },
+                "triageScore": {
+                    "type": "string"
+                },
+                "vipFlag": {
+                    "type": "string"
+                },
+                "visitNumber": {
+                    "type": "string"
+                },
+                "visitType": {
+                    "type": "string"
+                },
+                "vitalsAreAvailable": {
+                    "type": "string"
+                },
+                "ward": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.Investigation": {
+            "type": "object",
+            "properties": {
+                "visitList": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/model.Visit"
+                    }
+                }
+            }
+        },
+        "model.Item": {
+            "type": "object",
+            "properties": {
+                "accessionNo": {
+                    "type": "string"
+                },
+                "code": {
+                    "type": "string"
+                },
+                "description": {
+                    "type": "string"
+                },
+                "discontinueBy": {
+                    "type": "string"
+                },
+                "discontinueDate": {
+                    "type": "string"
+                },
+                "discontinueReason": {
+                    "type": "string"
+                },
+                "discontinueTime": {
+                    "type": "string"
+                },
+                "dispenseQty": {
+                    "type": "string"
+                },
+                "instruction": {
+                    "type": "string"
+                },
+                "lastDispenseTime": {
+                    "type": "string"
+                },
+                "lastServedTime": {
+                    "type": "string"
+                },
+                "orderDate": {
+                    "type": "string"
+                },
+                "orderTime": {
+                    "type": "string"
+                },
+                "orderedBy": {
+                    "type": "string"
+                },
+                "quantity": {
+                    "type": "string"
+                },
+                "servedQty": {
+                    "type": "string"
+                },
+                "uom": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.Name": {
+            "type": "object",
+            "properties": {
+                "firstName": {
+                    "type": "string"
+                },
+                "lastName": {
+                    "type": "string"
+                },
+                "middleName": {
+                    "type": "string"
+                },
+                "title": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.Nationality": {
+            "type": "object",
+            "properties": {
+                "code": {
+                    "type": "string"
+                },
+                "description": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.Outpatient": {
+            "type": "object",
+            "properties": {
+                "outpatientQueue": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/model.OutpatientQueue"
+                    }
+                }
+            }
+        },
+        "model.OutpatientQueue": {
+            "type": "object",
+            "properties": {
+                "admissionDate": {
+                    "type": "string"
+                },
+                "admissionTime": {
+                    "type": "string"
+                },
+                "age": {
+                    "type": "string"
+                },
+                "appointmentDate": {
+                    "type": "string"
+                },
+                "appointmentTime": {
+                    "type": "string"
+                },
+                "bed": {
+                    "type": "string"
+                },
+                "hasOnArrivalOrders": {
+                    "type": "string"
+                },
+                "name": {
+                    "$ref": "#/definitions/model.Name"
+                },
+                "nationality": {
+                    "type": "string"
+                },
+                "patientStatus": {
+                    "type": "string"
+                },
+                "prn": {
+                    "type": "string"
+                },
+                "queueCriteria": {
+                    "type": "string"
+                },
+                "queueNumber": {
+                    "type": "string"
+                },
+                "registrationDate": {
+                    "type": "string"
+                },
+                "registrationTime": {
+                    "type": "string"
+                },
+                "routedBy": {
+                    "type": "string"
+                },
+                "sex": {
+                    "$ref": "#/definitions/model.Sex"
+                },
+                "triageDiscriminator": {
+                    "type": "string"
+                },
+                "triageScore": {
+                    "type": "string"
+                },
+                "vipFlag": {
+                    "type": "string"
+                },
+                "visitNumber": {
+                    "type": "string"
+                },
+                "visitType": {
+                    "type": "string"
+                },
+                "vitalsAreAvailable": {
+                    "type": "string"
+                },
+                "ward": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.Patient": {
+            "type": "object",
+            "properties": {
+                "chargeCategory": {
+                    "$ref": "#/definitions/model.ChargeCategory"
+                },
+                "contactNumber": {
+                    "$ref": "#/definitions/model.ContactNumber"
+                },
+                "dob": {
+                    "type": "string"
+                },
+                "documents": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/model.Document"
+                    }
+                },
+                "homeAddress": {
+                    "$ref": "#/definitions/model.HomeAddress"
+                },
+                "name": {
+                    "$ref": "#/definitions/model.Name"
+                },
+                "nationality": {
+                    "$ref": "#/definitions/model.Nationality"
+                },
+                "paymentClass": {
+                    "$ref": "#/definitions/model.PaymentClass"
+                },
+                "prn": {
+                    "type": "string"
+                },
+                "resident": {
+                    "type": "string"
+                },
+                "sex": {
+                    "$ref": "#/definitions/model.Sex"
+                }
+            }
+        },
+        "model.PaymentClass": {
+            "type": "object",
+            "properties": {
+                "code": {
+                    "type": "string"
+                },
+                "description": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.ProcessDoctorToDoAck": {
+            "type": "object",
+            "properties": {
+                "code": {
+                    "type": "string"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.ResultLogout": {
+            "type": "object",
+            "properties": {
+                "error": {
+                    "$ref": "#/definitions/model.Error"
+                },
+                "success": {
+                    "$ref": "#/definitions/model.Success"
+                }
+            }
+        },
+        "model.ResultToken": {
+            "type": "object",
+            "properties": {
+                "error": {
+                    "$ref": "#/definitions/model.Error"
+                },
+                "token": {
+                    "$ref": "#/definitions/model.Token"
+                }
+            }
+        },
+        "model.Service": {
+            "type": "object",
+            "properties": {
+                "serviceComponents": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/model.ServiceComponent"
+                    }
+                }
+            }
+        },
+        "model.ServiceComponent": {
+            "type": "object",
+            "properties": {
+                "accessionNo": {
+                    "type": "string"
+                },
+                "investigationType": {
+                    "type": "string"
+                },
+                "orderDate": {
+                    "type": "string"
+                },
+                "orderDoctorMcr": {
+                    "type": "string"
+                },
+                "remark": {
+                    "type": "string"
+                },
+                "reportType": {
+                    "type": "string"
+                },
+                "result": {
+                    "type": "string"
+                },
+                "resultDate": {
+                    "type": "string"
+                },
+                "serviceCode": {
+                    "type": "string"
+                },
+                "serviceDesc": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.Sex": {
+            "type": "object",
+            "properties": {
+                "code": {
+                    "type": "string"
+                },
+                "description": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.Slot": {
+            "type": "object",
+            "properties": {
+                "caseType": {
+                    "type": "string"
+                },
+                "clinic": {
+                    "type": "string"
+                },
+                "date": {
+                    "type": "string"
+                },
+                "day": {
+                    "type": "string"
+                },
+                "doctorName": {
+                    "type": "string"
+                },
+                "endTime": {
+                    "type": "string"
+                },
+                "room": {
+                    "type": "string"
+                },
+                "slotNumber": {
+                    "type": "string"
+                },
+                "specialty": {
+                    "type": "string"
+                },
+                "startTime": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.Specialty": {
+            "type": "object",
+            "properties": {
+                "code": {
+                    "type": "string"
+                },
+                "description": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.Success": {
+            "type": "object",
+            "properties": {
+                "code": {
+                    "type": "string"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.Token": {
+            "type": "object",
+            "properties": {
+                "tokenNumber": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.VerbalOrder": {
+            "type": "object",
+            "properties": {
+                "verbalItem": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/model.Item"
+                    }
+                }
+            }
+        },
+        "model.Visit": {
+            "type": "object",
+            "properties": {
+                "accountNo": {
+                    "type": "string"
+                },
+                "patientName": {
+                    "type": "string"
+                },
+                "prn": {
+                    "type": "string"
+                },
+                "reports": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/model.Service"
+                    }
+                }
+            }
+        }
+    }
+}
